@@ -16,7 +16,7 @@ categories = ["command-line-utilities"]
 edition = "2021"
 
 [dependencies]
-clap = { version = "4.4.*", features = ["derive"] }
-env_logger = "0.10.*"
+clap = { version = "4.5.*", features = ["derive"] }
+env_logger = "0.11.*"
 log = "0.4.*"
 scan = { package="escl-scan", path="../escl-scan" }
