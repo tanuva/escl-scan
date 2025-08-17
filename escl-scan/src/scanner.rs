@@ -325,8 +325,13 @@ impl Scanner {
         for (object_id, object) in documents_objects.iter() {
             // We have to ignore "Page" (as are processed later), "Outlines" and "Outline" objects
             // All other objects should be collected and inserted into the main Document
-            match object.type_name().unwrap_or("") {
-                "Catalog" => {
+            let type_name = match object.type_name() {
+                Ok(val) => val,
+                Err(_) => b"",
+            };
+
+            match type_name {
+                b"Catalog" => {
                     // Collect a first "Catalog" object and use it for the future "Pages"
                     catalog_object = Some((
                         if let Some((id, _)) = catalog_object {
@@ -337,7 +342,7 @@ impl Scanner {
                         object.clone(),
                     ));
                 }
-                "Pages" => {
+                b"Pages" => {
                     // Collect and update a first "Pages" object and use it for the future "Catalog"
                     // We have also to merge all dictionaries of the old and the new "Pages" object
                     if let Ok(dictionary) = object.as_dict() {
@@ -358,9 +363,9 @@ impl Scanner {
                         ));
                     }
                 }
-                "Page" => {}     // Ignored, processed later and separately
-                "Outlines" => {} // Ignored, not supported yet
-                "Outline" => {}  // Ignored, not supported yet
+                b"Page" => {}     // Ignored, processed later and separately
+                b"Outlines" => {} // Ignored, not supported yet
+                b"Outline" => {}  // Ignored, not supported yet
                 _ => {
                     document.objects.insert(*object_id, object.clone());
                 }
