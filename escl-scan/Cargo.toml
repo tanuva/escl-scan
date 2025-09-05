@@ -1,6 +1,6 @@
 [package]
 name = "escl-scan"
-version = "0.3.1"
+version = "0.3.2"
 authors = ["ElXreno <elxreno@gmail.com>", "Marcel Kummer <tanuva@posteo.de>"]
 repository = "https://github.com/tanuva/escl-scan"
 readme = "README.md"
@@ -20,6 +20,6 @@ log = "0.4.*"
 lopdf = "0.37.*"
 reqwest = { version = "0.12.*", features = ["blocking"] }
 serde = { version = "1.0.*", features = ["derive"] }
-serde-xml-rs = "0.8.*"
+serde-xml-rs = "0.6.*"
 uuid = { version = "1.18.*", features = ["v4"] }
 zeroconf = "0.15.*"
